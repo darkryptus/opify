@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Opify</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="images/logo.png">
+</head>
+
+<body>
+
+<header class="hdr1" id="hdr1">
+
+<!--<h1 id="creatorTxt"> Created by <a class="creatorTxtLink" href="https://www.instagram.com/hxneyyadav/">Hemang</a> </h1>
+-->
+<div id="normalHeader" class="headerBlock">
+
+<img class="fullLogo" src="images/fullLogo.png"/>
+
+<svg class="searchIcon" id="searchIcon"
+xmlns="http://www.w3.org/2000/svg"
+width="80" height="80"
+viewBox="0 0 50 50">
+
+<defs>
+<linearGradient id="orangePink" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#ff7a18"/>
+<stop offset="100%" stop-color="#ff4ecd"/>
+</linearGradient>
+</defs>
+
+<path fill="url(#orangePink)"
+d="M21 3C11.6 3 4 10.6 4 20s7.6 17 17 17c3.3 0 6.5-1 9.1-2.7l12.3 12.3 4.2-4.2-12.1-12.1C36.7 27.4 38 23.9 38 20 38 10.6 30.4 3 21 3z"/>
+
+</svg>
+
+</div>
+
+
+<div id="searchHeader" class="headerBlock" style="display:none">
+
+<img src="images/backBtn.png" class="backBtn" id="closeSearch"/>
+
+<input id="searchInput" placeholder="Search songs, artists...">
+
+</div>
+
+</header>
+
+
+<div id="results"></div>
+
+
+<div class="miniPlayer" id="miniPlayer">
+
+<img id="cover">
+
+<div class="miniInfo">
+<h4 id="title">No song</h4>
+<p id="artist"></p>
+</div>
+
+<!--<button id="miniPlay" class="playBtn"></button> -->
+
+<button id="miniPlay" class="playBtn">
+
+<svg viewBox="0 0 384 512" class="playIcon">
+<path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/>
+</svg>
+
+<svg viewBox="0 0 320 512" class="pauseIcon">
+<path d="M48 64C21.5 64 0 85.5 0 112V400c0 26.5 21.5 48 48 48H80c26.5 0 48-21.5 48-48V112c0-26.5-21.5-48-48-48H48zm192 0c-26.5 0-48 21.5-48 48V400c0 26.5 21.5 48 48 48h32c26.5 0 48-21.5 48-48V112c0-26.5-21.5-48-48-48H240z"/>
+</svg>
+
+</button>
+<!-- ok -->
+
+</div>
+
+
+
+<div class="fullPlayer" id="fullPlayer">
+
+<button class="closePlayer" id="closePlayer">⬇</button>
+
+<img id="bigCover">
+
+<h2 id="bigTitle"></h2>
+<p id="bigArtist"></p>
+
+<div class="timeContainer">
+
+<span id="currentTime">0:00</span>
+
+<input type="range" id="progress" value="0" min="0" max="100">
+
+<span id="duration">0:00</span>
+
+</div>
+
+<div class="controls">
+
+<button onclick="prevSong()" class="iconBtn prev"></button>
+
+<!--<button onclick="togglePlay()" id="playBtn" class="iconBtn play"></button>
+-->
+
+<button id="playBtn" class="playBtn" onclick="togglePlay()">
+
+<svg viewBox="0 0 384 512" class="playIcon">
+<path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/>
+</svg>
+
+<svg viewBox="0 0 320 512" class="pauseIcon">
+<path d="M48 64C21.5 64 0 85.5 0 112V400c0 26.5 21.5 48 48 48H80c26.5 0 48-21.5 48-48V112c0-26.5-21.5-48-48-48H48zm192 0c-26.5 0-48 21.5-48 48V400c0 26.5 21.5 48 48 48h32c26.5 0 48-21.5 48-48V112c0-26.5-21.5-48-48-48H240z"/>
+</svg>
+
+</button>
+
+ <!--ok-->
+
+<button onclick="nextSong()" class="iconBtn next"></button>
+
+</div>
+
+<div class="volume">
+
+🔊
+
+<input type="range" id="volume" min="0" max="1" step="0.01" value="1">
+
+</div>
+
+</div>
+
+<audio id="audio"></audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>
